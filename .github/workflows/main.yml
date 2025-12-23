@@ -1,0 +1,40 @@
+# The 'name' of your CI/CD workflow (appears in the UI)
+name: Continuous Integration Pipeline
+
+# 'on' defines when the workflow is triggered
+on:
+  push:
+    branches:
+      - main # Trigger on every push to the 'main' branch
+  pull_request:
+    branches:
+      - main # Trigger on every pull request targeting 'main'
+
+# 'jobs' groups together all the steps that run
+jobs:
+  build_and_test: # The name of the job
+    runs-on: ubuntu-latest # The type of server the job will run on
+
+    steps:
+      # Step 1: Check out the code from your repository
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # ensures all history is fetched for certain tools
+
+      # Step 2: Set up the environment (e.g., Node.js for a JavaScript project)
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20' # Specify the version of Node.js
+
+      # Step 3: Install dependencies
+      - name: Install dependencies
+        run: npm install
+
+      # Step 4: Run the automated tests
+      - name: Run tests
+        run: npm test
+
+      # Step 5 (Optional): Build the application into a deployable artifact
+      - name: Build application
+        run: npm run build
